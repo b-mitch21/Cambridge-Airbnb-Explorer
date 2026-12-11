@@ -206,6 +206,22 @@ def page_question3(df):
     if summary.empty:
         st.warning('No neighborhood has enough listings to compare with these parameters')
         return
+    #[MANUAL_CALC] Identify and explain
+    #AI wrote this to show a max value found by hand with this loop. It starts with highest price and hood being none so that they are able to be adjusted as the loop progresses.
+    #It will assign a price value and a nieghborhood until a higher one comes along. 
+    #It will then compare with pandas .max() and will show a caption if they match or a warning if they don't.
+    highest_price = 0
+    highest_hood = ''
+    for hood, price in summary['median'].items():
+        if price > highest_price:
+            highest_price = price
+            highest_hood = hood
+    pandas_max = summary['median'].max()
+    if highest_price == pandas_max:
+        st.caption(f'Check: our loop found {highest_hood} at ${highest_price:,.0f}, '
+                    f'which matches pandas .max() (${pandas_max:,.0f}).')
+    else:
+        st.warning('Loop result and pandas result do not match')
     #Horizontal bars making it easier for neighborhood names to be read.
     fig,ax=plt.subplots(figsize=(10,6))
     bars=ax.barh(summary.index,summary['median'],color='purple')
