@@ -207,9 +207,10 @@ def page_question3(df):
         st.warning('No neighborhood has enough listings to compare with these parameters')
         return
     #[MANUAL_CALC] Identify and explain
-    #AI wrote this to show a max value found by hand with this loop. It starts with highest price and hood being none so that they are able to be adjusted as the loop progresses.
-    #It will assign a price value and a nieghborhood until a higher one comes along. 
+    #AI wrote this to show a max value found by hand with this loop. It starts with highest price and hood being 0 and an empty string so that they are able to be adjusted as the loop progresses.
+    #It will assign a price value and a neighborhood until a higher one comes along. 
     #It will then compare with pandas .max() and will show a caption if they match or a warning if they don't.
+    #Example: highest_price 0 / highest_hood '' will become 185/'Cambridgeport' then 240/'Mid-Cambridge'.
     highest_price = 0
     highest_hood = ''
     for hood, price in summary['median'].items():
